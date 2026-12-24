@@ -1,371 +1,1573 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#102b4e" />
-  <title>INDEXING | Student Indexing Portal</title>
-  <style>
-    :root {
-      --navy: #102b4e;
-      --navy-2: #173d68;
-      --green: #16856b;
-      --green-soft: #e9f6f1;
-      --ink: #172536;
-      --muted: #667587;
-      --line: #e2e8ef;
-      --surface: #ffffff;
-      --bg: #f3f6fa;
-      --danger: #b42318;
-      --shadow: 0 18px 50px rgba(16, 43, 78, .09);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    .topbar {
-      background: var(--navy); color: white; min-height: 76px;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 clamp(18px, 5vw, 72px); gap: 20px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .13em; }
-    .brand-mark {
-      width: 39px; height: 39px; border-radius: 11px; display: grid; place-items: center;
-      background: white; color: var(--navy); font-weight: 900; letter-spacing: 0;
-    }
-    .brand small { display: block; font-size: 10px; font-weight: 500; letter-spacing: .08em; opacity: .72; margin-top: 3px; }
-    .nav { display: flex; align-items: center; gap: 10px; }
-    .nav button {
-      border: 1px solid rgba(255,255,255,.22); background: transparent; color: white;
-      padding: 10px 15px; border-radius: 9px; font-weight: 650;
-    }
-    .nav button.active, .nav button:hover { background: white; color: var(--navy); }
-    main { width: min(1120px, calc(100% - 36px)); margin: 42px auto 70px; }
-    .hero {
-      background: linear-gradient(120deg, #102b4e, #1c5273);
-      color: white; border-radius: 22px; padding: clamp(28px, 5vw, 54px);
-      position: relative; overflow: hidden; box-shadow: var(--shadow);
-    }
-    .hero:after {
-      content: "+"; position: absolute; right: 7%; top: -58px; font-size: 260px;
-      line-height: 1; color: rgba(255,255,255,.055); font-weight: 200;
-    }
-    .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; color: #a9d9ce; }
-    h1 { font-size: clamp(30px, 5vw, 47px); line-height: 1.12; margin: 14px 0; max-width: 650px; }
-    .hero p { color: #d7e3ee; max-width: 660px; line-height: 1.7; margin: 0; }
-    .layout { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; margin-top: 24px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 17px;
-      padding: 26px; box-shadow: 0 8px 30px rgba(16,43,78,.045);
-    }
-    .card h2 { color: var(--navy); margin: 0 0 8px; font-size: 21px; }
-    .sub { color: var(--muted); line-height: 1.6; font-size: 14px; margin: 0 0 22px; }
-    label { display: block; color: #34465a; font-size: 13px; font-weight: 700; margin: 16px 0 8px; }
-    input {
-      width: 100%; border: 1px solid #d5dee8; border-radius: 10px; padding: 14px 15px;
-      outline: none; color: var(--ink); background: #fff;
-    }
-    input:focus { border-color: #3c789e; box-shadow: 0 0 0 3px rgba(60,120,158,.12); }
-    .primary {
-      width: 100%; border: 0; border-radius: 10px; padding: 14px 18px;
-      background: var(--green); color: white; font-weight: 750; margin-top: 18px;
-    }
-    .primary:hover { background: #116e59; }
-    .secondary {
-      border: 1px solid var(--line); background: white; color: var(--navy);
-      border-radius: 9px; padding: 10px 14px; font-weight: 700;
-    }
-    .steps { display: grid; gap: 17px; }
-    .step { display: flex; gap: 13px; align-items: flex-start; }
-    .step-num {
-      width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center;
-      flex: 0 0 31px; background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 13px;
-    }
-    .step strong { display: block; color: var(--navy); font-size: 14px; margin: 1px 0 4px; }
-    .step span { color: var(--muted); font-size: 13px; line-height: 1.5; }
-    .panel { display: none; margin-top: 24px; }
-    .panel.visible { display: block; }
-    .notice {
-      padding: 13px 15px; border-radius: 10px; font-size: 13px; line-height: 1.55;
-      background: #f0f6fb; color: #34536f; border: 1px solid #dbe8f2; margin-top: 15px;
-    }
-    .notice.warning { background: #fff8e8; border-color: #f4dfae; color: #805b14; }
-    .notice.error { background: #fff1f0; border-color: #f5c7c3; color: var(--danger); }
-    .notice.success { background: var(--green-soft); border-color: #cce9df; color: #12634f; }
-    .hidden { display: none !important; }
-    .candidate-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; margin: 20px 0; }
-    .field { background: #f7f9fc; border: 1px solid var(--line); border-radius: 10px; padding: 13px; min-width: 0; }
-    .field small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 6px; }
-    .field strong { color: var(--navy); font-size: 14px; overflow-wrap: anywhere; }
-    .fee { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .fee strong { font-size: 25px; color: var(--navy); }
-    .status { display: inline-block; padding: 6px 10px; border-radius: 30px; font-size: 11px; font-weight: 800; background: #fff4d8; color: #8a6210; }
-    .admin-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-    .admin-tools { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
-    .admin-tools input { max-width: 330px; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; min-width: 650px; background: white; }
-    th, td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
-    th { background: #f6f8fb; color: #506174; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
-    td { color: #304256; }
-    .footer { text-align: center; color: #7b8998; font-size: 12px; padding: 28px 15px 35px; }
-    .footer strong { color: var(--navy); }
-    @media (max-width: 760px) {
-      .topbar { align-items: flex-start; flex-direction: column; padding-top: 15px; padding-bottom: 15px; }
-      .nav { width: 100%; }
-      .nav button { flex: 1; padding: 9px 8px; font-size: 12px; }
-      main { margin-top: 24px; }
-      .layout { grid-template-columns: 1fr; }
-      .candidate-grid { grid-template-columns: 1fr; }
-      .card { padding: 21px; }
-    }
-  </style>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NUC INDEXING | Nursing Indexing Portal</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+:root {
+
+  --navy: #102b4e;
+
+  --green: #14745f;
+
+  --bg: #f2f5f9;
+
+  --ink: #1b2b3d;
+
+  --muted: #6a7888;
+
+  --line: #dfe6ee;
+
+}
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: var(--bg);
+
+  font-family: Arial, sans-serif;
+
+  color: var(--ink);
+
+}
+
+header {
+
+  background: var(--navy);
+
+  color: white;
+
+  padding: 20px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+}
+
+.brand {
+
+  font-weight: 900;
+
+  letter-spacing: 3px;
+
+}
+
+.brand small {
+
+  display: block;
+
+  font-size: 10px;
+
+}
+
+main {
+
+  max-width: 1050px;
+
+  margin: 30px auto;
+
+  padding: 0 16px;
+
+}
+
+.card {
+
+  background: white;
+
+  border: 1px solid var(--line);
+
+  border-radius: 15px;
+
+  padding: 23px;
+
+  margin-bottom: 17px;
+
+  box-shadow: 0 10px 35px #102b4e0a;
+
+}
+
+.auth {
+
+  max-width: 540px;
+
+  margin: 40px auto;
+
+}
+
+h1, h2 { color: var(--navy); }
+
+.muted {
+
+  color: var(--muted);
+
+  line-height: 1.6;
+
+}
+
+label {
+
+  display: block;
+
+  font-weight: bold;
+
+  font-size: 13px;
+
+  margin: 14px 0 6px;
+
+}
+
+input, select {
+
+  width: 100%;
+
+  padding: 12px;
+
+  border: 1px solid #ccd7e3;
+
+  border-radius: 9px;
+
+  font-size: 15px;
+
+}
+
+button {
+
+  border: 0;
+
+  border-radius: 9px;
+
+  padding: 12px 16px;
+
+  background: var(--green);
+
+  color: white;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+}
+
+button:disabled {
+
+  opacity: .55;
+
+}
+
+.secondary {
+
+  background: #edf2f7;
+
+  color: var(--navy);
+
+}
+
+.danger {
+
+  background: #a83232;
+
+}
+
+.tabs, .row {
+
+  display: flex;
+
+  gap: 9px;
+
+  flex-wrap: wrap;
+
+  margin-top: 14px;
+
+}
+
+.tabs button { flex: 1; }
+
+.notice {
+
+  padding: 12px;
+
+  border-radius: 9px;
+
+  margin-top: 13px;
+
+  background: #fff7e6;
+
+  border: 1px solid #f0dcae;
+
+  color: #76520c;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+
+}
+
+.notice.error {
+
+  background: #fff0ef;
+
+  border-color: #f2c7c3;
+
+  color: #a52c24;
+
+}
+
+.notice.good {
+
+  background: #eaf7f1;
+
+  border-color: #cce9dc;
+
+  color: #17634f;
+
+}
+
+.hidden { display: none !important; }
+
+.record {
+
+  background: #f7f9fc;
+
+  border: 1px solid var(--line);
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  margin-top: 14px;
+
+  line-height: 1.8;
+
+}
+
+.grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+
+  gap: 12px;
+
+}
+
+.stat {
+
+  padding: 14px;
+
+  background: #f7f9fc;
+
+  border: 1px solid var(--line);
+
+  border-radius: 10px;
+
+}
+
+.stat strong {
+
+  display: block;
+
+  font-size: 24px;
+
+  color: var(--navy);
+
+}
+
+.formgrid {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(165px,1fr));
+
+  gap: 10px;
+
+  align-items: end;
+
+}
+
+.toolbar {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  flex-wrap: wrap;
+
+  align-items: center;
+
+}
+
+.tablewrap { overflow-x: auto; }
+
+table {
+
+  border-collapse: collapse;
+
+  width: 100%;
+
+  min-width: 760px;
+
+  margin-top: 14px;
+
+}
+
+th, td {
+
+  text-align: left;
+
+  border-bottom: 1px solid var(--line);
+
+  padding: 10px;
+
+  font-size: 13px;
+
+}
+
+th {
+
+  background: #f7f9fc;
+
+  color: var(--muted);
+
+}
+
+footer {
+
+  text-align: center;
+
+  color: #8290a0;
+
+  padding: 25px 15px;
+
+  font-size: 12px;
+
+}
+
+@media(max-width:600px) {
+
+  .card { padding: 18px; }
+
+  main { margin-top: 18px; }
+
+}
+
+</style>
+
 </head>
+
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark">I</div>
-      <div>INDEXING<small>STUDENT INDEXING PORTAL</small></div>
+
+<header>
+
+  <div class="brand">
+
+    INDEXING
+
+    <small>STUDENT INDEXING PORTAL</small>
+
+  </div>
+
+  <span id="headerStatus">Secure candidate access</span>
+
+</header>
+
+<main>
+
+<!-- AUTHENTICATION -->
+
+<section id="authPanel" class="card auth">
+
+  <h1>Welcome to INDEXING</h1>
+
+  <p class="muted">
+
+    Create an account or sign in before accessing any portal service.
+
+    Administrator privileges are granted separately.
+
+  </p>
+
+  <div class="tabs">
+
+    <button id="signupTab">Create account</button>
+
+    <button id="loginTab" class="secondary">Sign in</button>
+
+  </div>
+
+  <form id="signupForm">
+
+    <label>Full name</label>
+
+    <input id="signupName" required maxlength="120">
+
+    <label>Email address</label>
+
+    <input id="signupEmail" type="email" required>
+
+    <label>Create password</label>
+
+    <input id="signupPassword" type="password" minlength="6" required>
+
+    <p class="muted">Password must contain at least 6 characters.</p>
+
+    <button id="signupBtn" type="submit">Create account</button>
+
+  </form>
+
+  <form id="loginForm" class="hidden">
+
+    <label>Email address</label>
+
+    <input id="loginEmail" type="email" required>
+
+    <label>Password</label>
+
+    <input id="loginPassword" type="password" required>
+
+    <div class="row">
+
+      <button id="loginBtn" type="submit">Sign in</button>
+
+      <button id="resetBtn" type="button" class="secondary">
+
+        Forgot password?
+
+      </button>
+
     </div>
-    <nav class="nav" aria-label="Main navigation">
-      <button id="candidateTab" class="active" type="button" onclick="showView('candidate')">Candidate Portal</button>
-      <button id="adminTab" type="button" onclick="showView('admin')">Administrator</button>
-    </nav>
-  </header>
 
-  <main>
-    <section id="candidateView">
-      <div class="hero">
-        <div class="eyebrow">Secure candidate services</div>
-        <h1>Student indexing, made clear and accessible.</h1>
-        <p>Verify your matriculation number, review your registered details and proceed to the indexing payment stage. Your final indexing status is confirmed only by an authorised administrator.</p>
+  </form>
+
+  <div id="authMessage"></div>
+
+</section>
+
+<!-- CANDIDATE PORTAL -->
+
+<section id="candidatePanel" class="hidden">
+
+  <div class="card">
+
+    <div class="toolbar">
+
+      <div>
+
+        <h1>Student Indexing</h1>
+
+        <p id="candidateUser" class="muted"></p>
+
       </div>
 
-      <div class="layout">
-        <section class="card">
-          <h2>Candidate verification</h2>
-          <p class="sub">Enter the matriculation number issued by your institution to retrieve your registered candidate information.</p>
-          <form id="verifyForm">
-            <label for="matricNo">Matriculation number</label>
-            <input id="matricNo" name="matricNo" autocomplete="off" placeholder="Enter your matriculation number" required />
-            <button class="primary" type="submit" id="verifyBtn">Verify matriculation number</button>
-          </form>
-          <div id="verifyMessage" aria-live="polite"></div>
-        </section>
-        <aside class="card">
-          <h2>How indexing works</h2>
-          <p class="sub">Follow these steps to complete the portal process.</p>
-          <div class="steps">
-            <div class="step"><div class="step-num">1</div><div><strong>Verify your record</strong><span>Enter your matriculation number and confirm that your details are correct.</span></div></div>
-            <div class="step"><div class="step-num">2</div><div><strong>Review payment details</strong><span>Check the indexing fee and payment instructions shown for your record.</span></div></div>
-            <div class="step"><div class="step-num">3</div><div><strong>Payment confirmation</strong><span>Your payment is confirmed by the payment provider's server, not by a browser message.</span></div></div>
-            <div class="step"><div class="step-num">4</div><div><strong>Final indexing decision</strong><span>An authorised administrator updates your official indexing status.</span></div></div>
-          </div>
-        </aside>
+      <button id="candidateLogout" class="secondary">Sign out</button>
+
+    </div>
+
+    <p class="muted">
+
+      Enter your matriculation number to retrieve your registered candidate information.
+
+    </p>
+
+    <form id="verifyForm">
+
+      <label>Matriculation number</label>
+
+      <input id="matric" required maxlength="80">
+
+      <div class="row">
+
+        <button id="verifyBtn" type="submit">
+
+          Verify matriculation number
+
+        </button>
+
       </div>
 
-      <section id="candidateResult" class="card panel">
-        <h2>Candidate information</h2>
-        <p class="sub">Please review the information retrieved from the candidate database.</p>
-        <div id="candidateFields" class="candidate-grid"></div>
-        <div class="fee"><div><small class="sub" style="margin:0">Indexing fee</small><strong>₦360,000</strong></div><span class="status" id="paymentStatus">Payment pending</span></div>
-        <div class="notice warning">Payment integration is not active yet. Do not transfer money to a personal account. The secure Paystack payment button will be enabled after the backend and Paystack credentials are configured.</div>
-        <button class="primary" id="payBtn" type="button" disabled style="opacity:.55;cursor:not-allowed">Pay ₦360,000 — coming soon</button>
-        <div id="paymentMessage" aria-live="polite"></div>
-      </section>
-    </section>
+    </form>
 
-    <section id="adminView" class="panel">
-      <div class="card">
-        <div class="admin-head">
-          <div>
-            <div class="eyebrow" style="color:var(--green)">Restricted access</div>
-            <h2 style="font-size:26px;margin-top:8px">Administrator portal</h2>
-            <p class="sub">Sign in with the authorised administrator account to manage candidate records and review payment activity.</p>
-          </div>
-          <span class="status">Admin access</span>
-        </div>
+    <div id="verifyMessage"></div>
 
-        <div id="adminLogin">
-          <form id="adminLoginForm">
-            <label for="adminEmail">Administrator email</label>
-            <input id="adminEmail" type="email" value="aderounmuayomide6@gmail.com" readonly />
-            <label for="adminPassword">Password</label>
-            <input id="adminPassword" type="password" placeholder="Enter your administrator password" required autocomplete="current-password" />
-            <button class="primary" type="submit" id="loginBtn">Sign in securely</button>
-          </form>
-          <div class="notice warning">The administrator email is prefilled as requested. A secure sign-in cannot be enabled by HTML alone: create this user in Supabase Authentication and grant administrator privileges through a protected server-side process. No password is embedded in this file.</div>
-          <div id="adminMessage" aria-live="polite"></div>
-        </div>
+    <div id="candidateRecord" class="record hidden"></div>
 
-        <div id="adminDashboard" class="hidden">
-          <div class="admin-head">
-            <div><h2>Candidate records</h2><p class="sub">Manage the records stored in your connected database.</p></div>
-            <button class="secondary" type="button" onclick="adminSignOut()">Sign out</button>
-          </div>
-          <div class="admin-tools">
-            <input id="candidateSearch" placeholder="Search name or matriculation number" />
-            <button class="secondary" type="button" onclick="loadAdminCandidates()">Refresh records</button>
-          </div>
-          <div class="notice warning">Candidate management, CSV upload/export and payment reports become live when the Supabase-authenticated admin API is deployed. This static HTML does not grant database permissions.</div>
-          <div class="table-wrap" style="margin-top:16px">
-            <table>
-              <thead><tr><th>Full name</th><th>Matriculation no.</th><th>Institution</th><th>Department</th><th>Level</th><th>Indexing status</th></tr></thead>
-              <tbody id="candidateTable"><tr><td colspan="6">Sign in and connect the administrator API to load records.</td></tr></tbody>
-            </table>
-          </div>
-          <h2 style="margin-top:28px">Payment overview</h2>
-          <div class="notice">Payment transactions and verified statuses will appear here after the secure Paystack backend is connected.</div>
-        </div>
+  </div>
+
+  <div class="card">
+
+    <h2>Indexing Information</h2>
+
+    <p class="muted">
+
+      1. Create an account and sign in.<br>
+
+      2. Verify your matriculation details.<br>
+
+      3. Review payment instructions when payment is activated.<br>
+
+      4. Final indexing status is confirmed by an authorised administrator.
+
+    </p>
+
+    <h3>Indexing Fee: ₦360,000</h3>
+
+    <div class="notice">
+
+      Online payment is not enabled yet. Do not transfer money to personal accounts.
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="adminPanel" class="hidden">
+
+  <div class="card">
+
+    <div class="toolbar">
+
+      <div>
+
+        <h1>INDEXING Admin Dashboard</h1>
+
+        <p id="adminUser" class="muted"></p>
+
       </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <strong>INDEXING</strong> · Student Indexing Portal<br />
-    An independent portal. Not an official examination or regulatory authority.
-  </footer>
+      <button id="adminLogout" class="secondary">Sign out</button>
 
-  <script>
-    /*
-      BACKEND CONFIGURATION
-      ---------------------
-      This file is a frontend only. Set these API routes in your deployed backend:
-        POST /api/candidates/verify
-        POST /api/admin/login        (or use Supabase Auth directly with server-enforced roles)
-        GET  /api/admin/candidates
-        POST /api/payments/initialize
-      Never put a Supabase service-role/secret key or Paystack secret key in this file.
-      The Supabase publishable key may be used in a browser client, but RLS policies
-      and server-side authorization must protect all private data and admin actions.
-    */
-    const API_BASE = ""; // Same-origin deployment. Example: "https://your-domain.vercel.app"
+    </div>
 
-    let verifiedCandidate = null;
-    let adminSession = null;
+    <div class="grid">
 
-    function showView(view) {
-      const candidate = view === "candidate";
-      document.getElementById("candidateView").classList.toggle("hidden", !candidate);
-      document.getElementById("adminView").classList.toggle("visible", !candidate);
-      document.getElementById("adminTab").classList.toggle("active", !candidate);
-      document.getElementById("candidateTab").classList.toggle("active", candidate);
+      <div class="stat">
+
+        Total Candidates
+
+        <strong id="total">0</strong>
+
+      </div>
+
+      <div class="stat">
+
+        Approved
+
+        <strong id="approved">0</strong>
+
+      </div>
+
+      <div class="stat">
+
+        Pending
+
+        <strong id="pending">0</strong>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ADD CANDIDATE -->
+
+  <div class="card">
+
+    <h2>Add Candidate</h2>
+
+    <form id="addForm" class="formgrid">
+
+      <div>
+
+        <label>Full name</label>
+
+        <input name="full_name" required>
+
+      </div>
+
+      <div>
+
+        <label>Matriculation number</label>
+
+        <input name="matriculation_number" required>
+
+      </div>
+
+      <div>
+
+        <label>Institution</label>
+
+        <input name="institution" required>
+
+      </div>
+
+      <div>
+
+        <label>Department</label>
+
+        <input name="department" required>
+
+      </div>
+
+      <div>
+
+        <label>Academic level</label>
+
+        <input name="academic_level" required>
+
+      </div>
+
+      <div>
+
+        <button id="addBtn">Add Candidate</button>
+
+      </div>
+
+    </form>
+
+    <div id="addMessage"></div>
+
+  </div>
+
+  <!-- CANDIDATE RECORDS -->
+
+  <div class="card">
+
+    <div class="toolbar">
+
+      <h2>Candidate Records</h2>
+
+      <div class="row">
+
+        <button id="refresh" class="secondary">Refresh</button>
+
+        <button id="export" class="secondary">Export CSV</button>
+
+      </div>
+
+    </div>
+
+    <label>Search candidates</label>
+
+    <input id="search" placeholder="Search name, matriculation number or institution">
+
+    <div class="tablewrap">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Name</th>
+
+            <th>Matriculation No.</th>
+
+            <th>Institution</th>
+
+            <th>Department</th>
+
+            <th>Level</th>
+
+            <th>Status</th>
+
+            <th>Action</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="rows"></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Payments</h2>
+
+    <p class="muted">
+
+      Paystack integration is not yet enabled. Payment records must only be created after server-side transaction verification.
+
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  <strong>INDEXING</strong> · Independent Student Indexing Portal
+
+  <br>
+
+  Not an examination or regulatory authority.
+
+</footer>
+
+<script>
+
+(() => {
+
+'use strict';
+
+const SUPABASE_URL = 'https://trguwbxlrjbsjfkhsggf.supabase.co';
+
+const SUPABASE_PUBLISHABLE_KEY =
+
+'sb_publishable_xtGIiyp7z-rbZCrd5ObX8g_BUSCbFYM';
+
+const ADMIN_EMAIL = 'aderounmuayomide6@gmail.com';
+
+const db = window.supabase.createClient(
+
+  SUPABASE_URL,
+
+  SUPABASE_PUBLISHABLE_KEY
+
+);
+
+const $ = id => document.getElementById(id);
+
+let candidateRows = [];
+
+function escapeHTML(value) {
+
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+
+    '&':'&amp;',
+
+    '<':'&lt;',
+
+    '>':'&gt;',
+
+    '"':'&quot;',
+
+    "'":'&#39;'
+
+  }[c]));
+
+}
+
+function showMessage(id, text, type='error') {
+
+  $(id).innerHTML =
+
+    `<div class="notice ${type}">${escapeHTML(text)}</div>`;
+
+}
+
+function clearMessage(id) {
+
+  $(id).innerHTML = '';
+
+}
+
+function switchTab(which) {
+
+  const signup = which === 'signup';
+
+  $('signupForm').classList.toggle('hidden', !signup);
+
+  $('loginForm').classList.toggle('hidden', signup);
+
+  $('signupTab').className = signup ? '' : 'secondary';
+
+  $('loginTab').className = signup ? 'secondary' : '';
+
+  clearMessage('authMessage');
+
+}
+
+function friendlyError(error) {
+
+  let message = error?.message || String(error);
+
+  if (/invalid login credentials/i.test(message))
+
+    return 'Email or password is incorrect.';
+
+  if (/user already registered/i.test(message))
+
+    return 'This email already has an account. Please sign in.';
+
+  if (/email not confirmed/i.test(message))
+
+    return 'Please confirm your email using the link sent to your inbox.';
+
+  return message;
+
+}
+
+function hidePanels() {
+
+  ['authPanel','candidatePanel','adminPanel'].forEach(id => {
+
+    $(id).classList.add('hidden');
+
+  });
+
+}
+
+async function routeUser(user) {
+
+  hidePanels();
+
+  if (!user) {
+
+    $('authPanel').classList.remove('hidden');
+
+    $('headerStatus').textContent = 'Secure candidate access';
+
+    return;
+
+  }
+
+  try {
+
+    const {data: profile, error} = await db
+
+      .from('admin_profiles')
+
+      .select('role')
+
+      .eq('user_id', user.id)
+
+      .maybeSingle();
+
+    if (error) throw error;
+
+    const isAdmin =
+
+      user.email?.toLowerCase() === ADMIN_EMAIL &&
+
+      ['admin','super_admin'].includes(profile?.role);
+
+    if (isAdmin) {
+
+      $('adminPanel').classList.remove('hidden');
+
+      $('adminUser').textContent = 'Signed in as ' + user.email;
+
+      $('headerStatus').textContent = 'Administrator session';
+
+      await loadCandidates();
+
+    } else {
+
+      $('candidatePanel').classList.remove('hidden');
+
+      $('candidateUser').textContent = 'Signed in as ' + user.email;
+
+      $('headerStatus').textContent = 'Candidate session';
+
     }
 
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[char]));
-    }
+  } catch (error) {
 
-    function showMessage(id, message, type = "notice") {
-      const el = document.getElementById(id);
-      el.innerHTML = `<div class="notice ${type === "error" ? "error" : type === "success" ? "success" : ""}">${escapeHTML(message)}</div>`;
-    }
+    $('authPanel').classList.remove('hidden');
 
-    document.getElementById("verifyForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      const matricNo = document.getElementById("matricNo").value.trim();
-      const button = document.getElementById("verifyBtn");
-      const result = document.getElementById("candidateResult");
-      if (!matricNo) return;
-      button.disabled = true;
-      button.textContent = "Verifying…";
-      result.classList.remove("visible");
-      document.getElementById("verifyMessage").innerHTML = "";
-      try {
-        const response = await fetch(`${API_BASE}/api/candidates/verify`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ matriculationNumber: matricNo })
-        });
-        const data = await response.json();
-        if (!response.ok || !data.candidate) throw new Error(data.message || "No candidate record was found for that matriculation number.");
-        verifiedCandidate = data.candidate;
-        const fields = [
-          ["Full name", verifiedCandidate.full_name],
-          ["Matriculation number", verifiedCandidate.matriculation_number],
-          ["Institution", verifiedCandidate.institution],
-          ["Department", verifiedCandidate.department],
-          ["Academic level", verifiedCandidate.academic_level],
-          ["Indexing status", verifiedCandidate.indexing_status]
-        ];
-        document.getElementById("candidateFields").innerHTML = fields.map(([label, value]) =>
-          `<div class="field"><small>${escapeHTML(label)}</small><strong>${escapeHTML(value || "Not provided")}</strong></div>`
-        ).join("");
-        document.getElementById("paymentStatus").textContent = verifiedCandidate.payment_status === "paid" ? "Payment verified" : "Payment pending";
-        result.classList.add("visible");
-        showMessage("verifyMessage", "Candidate record verified. Review your information below.", "success");
-      } catch (error) {
-        verifiedCandidate = null;
-        showMessage("verifyMessage", error.message || "Verification could not be completed. Please try again later.", "error");
-      } finally {
-        button.disabled = false;
-        button.textContent = "Verify matriculation number";
+    switchTab('login');
+
+    showMessage(
+
+      'authMessage',
+
+      'Could not check account permissions: ' + friendlyError(error)
+
+    );
+
+  }
+
+}
+
+// SWITCH AUTHENTICATION TABS
+
+$('signupTab').onclick = () => switchTab('signup');
+
+$('loginTab').onclick = () => switchTab('login');
+
+// REGISTER ACCOUNT
+
+$('signupForm').addEventListener('submit', async e => {
+
+  e.preventDefault();
+
+  const btn = $('signupBtn');
+
+  btn.disabled = true;
+
+  btn.textContent = 'Creating account…';
+
+  clearMessage('authMessage');
+
+  try {
+
+    const email = $('signupEmail').value.trim().toLowerCase();
+
+    const password = $('signupPassword').value;
+
+    const fullName = $('signupName').value.trim();
+
+    if (password.length < 6)
+
+      throw new Error('Password must contain at least 6 characters.');
+
+    const {data, error} = await db.auth.signUp({
+
+      email,
+
+      password,
+
+      options: {
+
+        data: {
+
+          full_name: fullName
+
+        },
+
+        emailRedirectTo: location.origin
+
       }
+
     });
 
-    document.getElementById("adminLoginForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      const password = document.getElementById("adminPassword").value;
-      const button = document.getElementById("loginBtn");
-      button.disabled = true;
-      button.textContent = "Signing in…";
-      try {
-        const response = await fetch(`${API_BASE}/api/admin/login`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: "aderounmuayomide6@gmail.com", password })
-        });
-        const data = await response.json();
-        if (!response.ok || !data.authenticated) throw new Error(data.message || "Administrator sign-in failed.");
-        adminSession = data.session || true;
-        document.getElementById("adminLogin").classList.add("hidden");
-        document.getElementById("adminDashboard").classList.remove("hidden");
-        document.getElementById("adminPassword").value = "";
-        await loadAdminCandidates();
-      } catch (error) {
-        showMessage("adminMessage", error.message || "Admin authentication service is not configured yet.", "error");
-      } finally {
-        button.disabled = false;
-        button.textContent = "Sign in securely";
-      }
+    if (error) throw error;
+
+    e.target.reset();
+
+    if (data.session) {
+
+      await routeUser(data.user);
+
+    } else {
+
+      showMessage(
+
+        'authMessage',
+
+        'Account created. Check your email to confirm your address, then sign in.',
+
+        'good'
+
+      );
+
+    }
+
+  } catch (error) {
+
+    showMessage('authMessage', friendlyError(error));
+
+  } finally {
+
+    btn.disabled = false;
+
+    btn.textContent = 'Create account';
+
+  }
+
+});
+
+// SIGN IN
+
+$('loginForm').addEventListener('submit', async e => {
+
+  e.preventDefault();
+
+  const btn = $('loginBtn');
+
+  btn.disabled = true;
+
+  btn.textContent = 'Signing in…';
+
+  clearMessage('authMessage');
+
+  try {
+
+    const {data, error} = await db.auth.signInWithPassword({
+
+      email: $('loginEmail').value.trim().toLowerCase(),
+
+      password: $('loginPassword').value
+
     });
 
-    async function loadAdminCandidates() {
-      const body = document.getElementById("candidateTable");
-      body.innerHTML = '<tr><td colspan="6">Loading records…</td></tr>';
-      try {
-        const response = await fetch(`${API_BASE}/api/admin/candidates`, {
-          headers: { "Content-Type": "application/json" },
-          credentials: "include"
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.message || "Could not load candidate records.");
-        const query = (document.getElementById("candidateSearch").value || "").toLowerCase();
-        const rows = (data.candidates || []).filter(c =>
-          `${c.full_name} ${c.matriculation_number}`.toLowerCase().includes(query)
-        );
-        body.innerHTML = rows.length ? rows.map(c => `<tr>
-          <td>${escapeHTML(c.full_name)}</td><td>${escapeHTML(c.matriculation_number)}</td>
-          <td>${escapeHTML(c.institution)}</td><td>${escapeHTML(c.department)}</td>
-          <td>${escapeHTML(c.academic_level)}</td><td>${escapeHTML(c.indexing_status)}</td>
-        </tr>`).join("") : '<tr><td colspan="6">No matching candidate records.</td></tr>';
-      } catch (error) {
-        body.innerHTML = `<tr><td colspan="6">${escapeHTML(error.message)} Ensure the protected admin API is deployed.</td></tr>`;
+    if (error) throw error;
+
+    $('loginPassword').value = '';
+
+    await routeUser(data.user);
+
+  } catch (error) {
+
+    showMessage('authMessage', friendlyError(error));
+
+  } finally {
+
+    btn.disabled = false;
+
+    btn.textContent = 'Sign in';
+
+  }
+
+});
+
+// PASSWORD RESET
+
+$('resetBtn').onclick = async () => {
+
+  const email = $('loginEmail').value.trim().toLowerCase();
+
+  if (!email) {
+
+    showMessage('authMessage', 'Enter your email address first.');
+
+    return;
+
+  }
+
+  try {
+
+    const {error} = await db.auth.resetPasswordForEmail(email, {
+
+      options: {
+
+        redirectTo: location.origin
+
       }
-    }
-    document.getElementById("candidateSearch").addEventListener("input", () => {
-      if (adminSession) loadAdminCandidates();
+
     });
 
-    function adminSignOut() {
-      adminSession = null;
-      document.getElementById("adminDashboard").classList.add("hidden");
-      document.getElementById("adminLogin").classList.remove("hidden");
-      document.getElementById("adminPassword").value = "";
-    }
-  </script>
+    if (error) throw error;
+
+    showMessage(
+
+      'authMessage',
+
+      'Password reset email sent. Check your inbox.',
+
+      'good'
+
+    );
+
+  } catch (error) {
+
+    showMessage('authMessage', friendlyError(error));
+
+  }
+
+};
+
+// LOGOUT
+
+async function logout() {
+
+  await db.auth.signOut();
+
+  $('candidateRecord').classList.add('hidden');
+
+  clearMessage('verifyMessage');
+
+  switchTab('login');
+
+  await routeUser(null);
+
+}
+
+$('candidateLogout').onclick = logout;
+
+$('adminLogout').onclick = logout;
+
+// CANDIDATE VERIFICATION
+
+$('verifyForm').addEventListener('submit', async e => {
+
+  e.preventDefault();
+
+  const btn = $('verifyBtn');
+
+  btn.disabled = true;
+
+  btn.textContent = 'Checking…';
+
+  clearMessage('verifyMessage');
+
+  $('candidateRecord').classList.add('hidden');
+
+  try {
+
+    const matric = $('matric').value.trim();
+
+    const {data, error} = await db.rpc(
+
+      'verify_candidate',
+
+      {
+
+        p_matriculation_number: matric
+
+      }
+
+    );
+
+    if (error) throw error;
+
+    const record = Array.isArray(data) ? data[0] : data;
+
+    if (!record)
+
+      throw new Error('No candidate record was found.');
+
+    $('candidateRecord').innerHTML = `
+
+      <strong>Candidate Information</strong><br>
+
+      Full name: ${escapeHTML(record.full_name)}<br>
+
+      Matriculation number:
+
+      ${escapeHTML(record.matriculation_number)}<br>
+
+      Institution:
+
+      ${escapeHTML(record.institution)}<br>
+
+      Department:
+
+      ${escapeHTML(record.department)}<br>
+
+      Academic level:
+
+      ${escapeHTML(record.academic_level)}<br>
+
+      Indexing status:
+
+      ${escapeHTML(record.indexing_status)}
+
+    `;
+
+    $('candidateRecord').classList.remove('hidden');
+
+    showMessage(
+
+      'verifyMessage',
+
+      'Candidate record retrieved successfully.',
+
+      'good'
+
+    );
+
+  } catch (error) {
+
+    showMessage('verifyMessage', friendlyError(error));
+
+  } finally {
+
+    btn.disabled = false;
+
+    btn.textContent = 'Verify matriculation number';
+
+  }
+
+});
+
+// LOAD ADMIN CANDIDATES
+
+async function loadCandidates() {
+
+  $('rows').innerHTML =
+
+    '<tr><td colspan="7">Loading...</td></tr>';
+
+  const {data, error} = await db
+
+    .from('candidates')
+
+    .select(`
+
+      id,
+
+      full_name,
+
+      matriculation_number,
+
+      institution,
+
+      department,
+
+      academic_level,
+
+      indexing_status
+
+    `)
+
+    .order('created_at', {ascending:false})
+
+    .limit(1000);
+
+  if (error) throw error;
+
+  candidateRows = data || [];
+
+  renderRows();
+
+  $('total').textContent = candidateRows.length;
+
+  $('approved').textContent =
+
+    candidateRows.filter(r => r.indexing_status === 'approved').length;
+
+  $('pending').textContent =
+
+    candidateRows.filter(r => r.indexing_status === 'pending').length;
+
+}
+
+// DISPLAY RECORDS
+
+function renderRows() {
+
+  const query = $('search').value.toLowerCase().trim();
+
+  const list = candidateRows.filter(r =>
+
+    [
+
+      r.full_name,
+
+      r.matriculation_number,
+
+      r.institution
+
+    ].join(' ').toLowerCase().includes(query)
+
+  );
+
+  $('rows').innerHTML = list.length
+
+    ? list.map(r => `
+
+      <tr>
+
+        <td>${escapeHTML(r.full_name)}</td>
+
+        <td>${escapeHTML(r.matriculation_number)}</td>
+
+        <td>${escapeHTML(r.institution)}</td>
+
+        <td>${escapeHTML(r.department)}</td>
+
+        <td>${escapeHTML(r.academic_level)}</td>
+
+        <td>
+
+          <select data-status="${escapeHTML(r.id)}">
+
+            <option value="pending"
+
+              ${r.indexing_status === 'pending' ? 'selected' : ''}>
+
+              Pending
+
+            </option>
+
+            <option value="approved"
+
+              ${r.indexing_status === 'approved' ? 'selected' : ''}>
+
+              Approved
+
+            </option>
+
+            <option value="rejected"
+
+              ${r.indexing_status === 'rejected' ? 'selected' : ''}>
+
+              Rejected
+
+            </option>
+
+          </select>
+
+        </td>
+
+        <td>
+
+          <button class="danger" data-delete="${escapeHTML(r.id)}">
+
+            Delete
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    `).join('')
+
+    : '<tr><td colspan="7">No records found.</td></tr>';
+
+}
+
+// ADD CANDIDATE
+
+$('addForm').addEventListener('submit', async e => {
+
+  e.preventDefault();
+
+  const btn = $('addBtn');
+
+  btn.disabled = true;
+
+  try {
+
+    const values = Object.fromEntries(
+
+      new FormData(e.currentTarget)
+
+    );
+
+    const {error} = await db
+
+      .from('candidates')
+
+      .insert({
+
+        ...values,
+
+        indexing_status: 'pending'
+
+      });
+
+    if (error) throw error;
+
+    e.currentTarget.reset();
+
+    showMessage(
+
+      'addMessage',
+
+      'Candidate added successfully.',
+
+      'good'
+
+    );
+
+    await loadCandidates();
+
+  } catch (error) {
+
+    showMessage('addMessage', friendlyError(error));
+
+  } finally {
+
+    btn.disabled = false;
+
+  }
+
+});
+
+// UPDATE INDEXING STATUS
+
+$('rows').addEventListener('change', async e => {
+
+  const id = e.target.dataset.status;
+
+  if (!id) return;
+
+  try {
+
+    const {error} = await db
+
+      .from('candidates')
+
+      .update({
+
+        indexing_status: e.target.value
+
+      })
+
+      .eq('id', id);
+
+    if (error) throw error;
+
+    await loadCandidates();
+
+  } catch (error) {
+
+    alert(friendlyError(error));
+
+  }
+
+});
+
+// DELETE CANDIDATE
+
+$('rows').addEventListener('click', async e => {
+
+  const id = e.target.dataset.delete;
+
+  if (!id) return;
+
+  if (!confirm('Delete this candidate record?')) return;
+
+  try {
+
+    const {error} = await db
+
+      .from('candidates')
+
+      .delete()
+
+      .eq('id', id);
+
+    if (error) throw error;
+
+    await loadCandidates();
+
+  } catch (error) {
+
+    alert(friendlyError(error));
+
+  }
+
+});
+
+// SEARCH
+
+$('search').addEventListener('input', renderRows);
+
+// REFRESH
+
+$('refresh').onclick = () => {
+
+  loadCandidates().catch(error =>
+
+    showMessage('addMessage', friendlyError(error))
+
+  );
+
+};
+
+// EXPORT CSV
+
+$('export').onclick = () => {
+
+  const data = [
+
+    [
+
+      'Full name',
+
+      'Matriculation number',
+
+      'Institution',
+
+      'Department',
+
+      'Academic level',
+
+      'Indexing status'
+
+    ],
+
+    ...candidateRows.map(r => [
+
+      r.full_name,
+
+      r.matriculation_number,
+
+      r.institution,
+
+      r.department,
+
+      r.academic_level,
+
+      r.indexing_status
+
+    ])
+
+  ];
+
+  const csv = data.map(row =>
+
+    row.map(value =>
+
+      '"' + String(value ?? '').replace(/"/g, '""') + '"'
+
+    ).join(',')
+
+  ).join('\n');
+
+  const link = document.createElement('a');
+
+  const url = URL.createObjectURL(
+
+    new Blob([csv], {type:'text/csv'})
+
+  );
+
+  link.href = url;
+
+  link.download = 'indexing-candidates.csv';
+
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+};
+
+// RESTORE SESSION
+
+db.auth.onAuthStateChange((_event, session) => {
+
+  routeUser(session?.user || null);
+
+});
+
+db.auth.getSession().then(({data, error}) => {
+
+  if (error) {
+
+    showMessage('authMessage', friendlyError(error));
+
+  }
+
+  routeUser(data?.session?.user || null);
+
+});
+
+})();
+
+</script>
+
 </body>
+
 </html>
