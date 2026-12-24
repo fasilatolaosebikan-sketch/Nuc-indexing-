@@ -8,7 +8,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NUC INDEXING | Nursing Indexing Portal</title>
+<meta name="theme-color" content="#102b4e">
+
+<title>INDEXING | Student Indexing Portal</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -16,355 +18,367 @@
 
 :root {
 
-  --navy: #102b4e;
+  --navy:#102b4e;
 
-  --green: #14745f;
+  --green:#14745f;
 
-  --bg: #f2f5f9;
+  --bg:#f2f5f9;
 
-  --ink: #1b2b3d;
+  --ink:#1b2b3d;
 
-  --muted: #6a7888;
+  --muted:#6a7888;
 
-  --line: #dfe6ee;
-
-}
-
-* { box-sizing: border-box; }
-
-body {
-
-  margin: 0;
-
-  background: var(--bg);
-
-  font-family: Arial, sans-serif;
-
-  color: var(--ink);
+  --line:#dfe6ee;
 
 }
 
-header {
+*{box-sizing:border-box}
 
-  background: var(--navy);
+body{
 
-  color: white;
+  margin:0;
 
-  padding: 20px;
+  background:var(--bg);
 
-  display: flex;
+  font-family:Arial,sans-serif;
 
-  justify-content: space-between;
-
-  align-items: center;
+  color:var(--ink);
 
 }
 
-.brand {
+header{
 
-  font-weight: 900;
+  background:var(--navy);
 
-  letter-spacing: 3px;
+  color:white;
 
-}
+  padding:20px;
 
-.brand small {
+  display:flex;
 
-  display: block;
+  justify-content:space-between;
 
-  font-size: 10px;
+  align-items:center;
 
-}
-
-main {
-
-  max-width: 1050px;
-
-  margin: 30px auto;
-
-  padding: 0 16px;
+  gap:10px;
 
 }
 
-.card {
+.brand{
 
-  background: white;
+  font-weight:900;
 
-  border: 1px solid var(--line);
-
-  border-radius: 15px;
-
-  padding: 23px;
-
-  margin-bottom: 17px;
-
-  box-shadow: 0 10px 35px #102b4e0a;
+  letter-spacing:3px;
 
 }
 
-.auth {
+.brand small{
 
-  max-width: 540px;
+  display:block;
 
-  margin: 40px auto;
-
-}
-
-h1, h2 { color: var(--navy); }
-
-.muted {
-
-  color: var(--muted);
-
-  line-height: 1.6;
+  font-size:10px;
 
 }
 
-label {
+main{
 
-  display: block;
+  max-width:1050px;
 
-  font-weight: bold;
+  margin:30px auto;
 
-  font-size: 13px;
-
-  margin: 14px 0 6px;
+  padding:0 16px;
 
 }
 
-input, select {
+.card{
 
-  width: 100%;
+  background:white;
 
-  padding: 12px;
+  border:1px solid var(--line);
 
-  border: 1px solid #ccd7e3;
+  border-radius:16px;
 
-  border-radius: 9px;
+  padding:24px;
 
-  font-size: 15px;
+  margin-bottom:18px;
 
-}
-
-button {
-
-  border: 0;
-
-  border-radius: 9px;
-
-  padding: 12px 16px;
-
-  background: var(--green);
-
-  color: white;
-
-  font-weight: bold;
-
-  cursor: pointer;
+  box-shadow:0 10px 35px #102b4e0a;
 
 }
 
-button:disabled {
+.auth{
 
-  opacity: .55;
+  max-width:600px;
 
-}
-
-.secondary {
-
-  background: #edf2f7;
-
-  color: var(--navy);
+  margin:40px auto;
 
 }
 
-.danger {
+h1,h2{color:var(--navy)}
 
-  background: #a83232;
+.muted{
 
-}
+  color:var(--muted);
 
-.tabs, .row {
-
-  display: flex;
-
-  gap: 9px;
-
-  flex-wrap: wrap;
-
-  margin-top: 14px;
+  line-height:1.6;
 
 }
 
-.tabs button { flex: 1; }
+label{
 
-.notice {
+  display:block;
 
-  padding: 12px;
+  font-weight:bold;
 
-  border-radius: 9px;
+  font-size:14px;
 
-  margin-top: 13px;
-
-  background: #fff7e6;
-
-  border: 1px solid #f0dcae;
-
-  color: #76520c;
-
-  line-height: 1.5;
-
-  overflow-wrap: anywhere;
+  margin:15px 0 7px;
 
 }
 
-.notice.error {
+input,select{
 
-  background: #fff0ef;
+  width:100%;
 
-  border-color: #f2c7c3;
+  padding:13px;
 
-  color: #a52c24;
+  border:1px solid #ccd7e3;
 
-}
+  border-radius:10px;
 
-.notice.good {
+  font-size:16px;
 
-  background: #eaf7f1;
+  background:white;
 
-  border-color: #cce9dc;
-
-  color: #17634f;
+  color:var(--ink);
 
 }
 
-.hidden { display: none !important; }
+button{
 
-.record {
+  border:0;
 
-  background: #f7f9fc;
+  border-radius:10px;
 
-  border: 1px solid var(--line);
+  padding:13px 18px;
 
-  padding: 15px;
+  background:var(--green);
 
-  border-radius: 10px;
+  color:white;
 
-  margin-top: 14px;
+  font-size:15px;
 
-  line-height: 1.8;
+  font-weight:bold;
 
-}
-
-.grid {
-
-  display: grid;
-
-  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
-
-  gap: 12px;
+  cursor:pointer;
 
 }
 
-.stat {
+button:disabled{
 
-  padding: 14px;
+  opacity:.6;
 
-  background: #f7f9fc;
-
-  border: 1px solid var(--line);
-
-  border-radius: 10px;
+  cursor:wait;
 
 }
 
-.stat strong {
+.secondary{
 
-  display: block;
+  background:#edf2f7;
 
-  font-size: 24px;
-
-  color: var(--navy);
+  color:var(--navy);
 
 }
 
-.formgrid {
+.danger{background:#a83232}
 
-  display: grid;
+.tabs,.row{
 
-  grid-template-columns: repeat(auto-fit,minmax(165px,1fr));
+  display:flex;
 
-  gap: 10px;
+  gap:10px;
 
-  align-items: end;
+  flex-wrap:wrap;
 
-}
-
-.toolbar {
-
-  display: flex;
-
-  justify-content: space-between;
-
-  gap: 10px;
-
-  flex-wrap: wrap;
-
-  align-items: center;
+  margin-top:15px;
 
 }
 
-.tablewrap { overflow-x: auto; }
+.tabs button{flex:1}
 
-table {
+.notice{
 
-  border-collapse: collapse;
+  padding:14px;
 
-  width: 100%;
+  border-radius:10px;
 
-  min-width: 760px;
+  margin-top:15px;
 
-  margin-top: 14px;
+  background:#fff7e6;
 
-}
+  border:1px solid #f0dcae;
 
-th, td {
+  color:#76520c;
 
-  text-align: left;
+  line-height:1.6;
 
-  border-bottom: 1px solid var(--line);
-
-  padding: 10px;
-
-  font-size: 13px;
+  overflow-wrap:anywhere;
 
 }
 
-th {
+.notice.error{
 
-  background: #f7f9fc;
+  background:#fff0ef;
 
-  color: var(--muted);
+  border-color:#f2c7c3;
 
-}
-
-footer {
-
-  text-align: center;
-
-  color: #8290a0;
-
-  padding: 25px 15px;
-
-  font-size: 12px;
+  color:#a52c24;
 
 }
 
-@media(max-width:600px) {
+.notice.good{
 
-  .card { padding: 18px; }
+  background:#eaf7f1;
 
-  main { margin-top: 18px; }
+  border-color:#cce9dc;
+
+  color:#17634f;
+
+}
+
+.hidden{display:none!important}
+
+.record{
+
+  background:#f7f9fc;
+
+  border:1px solid var(--line);
+
+  padding:17px;
+
+  border-radius:10px;
+
+  margin-top:15px;
+
+  line-height:2;
+
+  overflow-wrap:anywhere;
+
+}
+
+.grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+
+  gap:12px;
+
+}
+
+.stat{
+
+  padding:17px;
+
+  background:#f7f9fc;
+
+  border:1px solid var(--line);
+
+  border-radius:12px;
+
+}
+
+.stat strong{
+
+  display:block;
+
+  font-size:27px;
+
+  color:var(--navy);
+
+  margin-top:5px;
+
+}
+
+.formgrid{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+
+  gap:12px;
+
+  align-items:end;
+
+}
+
+.toolbar{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  gap:12px;
+
+  flex-wrap:wrap;
+
+  align-items:center;
+
+}
+
+.tablewrap{overflow-x:auto}
+
+table{
+
+  border-collapse:collapse;
+
+  width:100%;
+
+  min-width:760px;
+
+  margin-top:15px;
+
+}
+
+th,td{
+
+  text-align:left;
+
+  border-bottom:1px solid var(--line);
+
+  padding:12px;
+
+  font-size:13px;
+
+}
+
+th{
+
+  background:#f7f9fc;
+
+  color:var(--muted);
+
+}
+
+footer{
+
+  text-align:center;
+
+  color:#8290a0;
+
+  padding:30px 15px;
+
+  font-size:13px;
+
+}
+
+@media(max-width:600px){
+
+  .card{padding:19px}
+
+  main{margin-top:18px}
+
+  .toolbar{align-items:flex-start}
 
 }
 
@@ -384,7 +398,7 @@ footer {
 
   </div>
 
-  <span id="headerStatus">Secure candidate access</span>
+  <span id="headerStatus">Secure access</span>
 
 </header>
 
@@ -406,9 +420,9 @@ footer {
 
   <div class="tabs">
 
-    <button id="signupTab">Create account</button>
+    <button type="button" id="signupTab">Create account</button>
 
-    <button id="loginTab" class="secondary">Sign in</button>
+    <button type="button" id="loginTab" class="secondary">Sign in</button>
 
   </div>
 
@@ -476,7 +490,11 @@ footer {
 
       </div>
 
-      <button id="candidateLogout" class="secondary">Sign out</button>
+      <button id="candidateLogout" class="secondary">
+
+        Sign out
+
+      </button>
 
     </div>
 
@@ -516,13 +534,11 @@ footer {
 
     <p class="muted">
 
-      1. Create an account and sign in.<br>
+      Create an account, sign in, verify your matriculation details
 
-      2. Verify your matriculation details.<br>
+      and follow the official payment instructions when payment is activated.
 
-      3. Review payment instructions when payment is activated.<br>
-
-      4. Final indexing status is confirmed by an authorised administrator.
+      Final indexing approval is controlled by an authorised administrator.
 
     </p>
 
@@ -530,7 +546,7 @@ footer {
 
     <div class="notice">
 
-      Online payment is not enabled yet. Do not transfer money to personal accounts.
+      Online payment is not currently enabled. Do not transfer money to personal accounts.
 
     </div>
 
@@ -638,7 +654,7 @@ footer {
 
       <div>
 
-        <button id="addBtn">Add Candidate</button>
+        <button id="addBtn" type="submit">Add Candidate</button>
 
       </div>
 
@@ -668,7 +684,13 @@ footer {
 
     <label>Search candidates</label>
 
-    <input id="search" placeholder="Search name, matriculation number or institution">
+    <input
+
+      id="search"
+
+      placeholder="Search name, matriculation number or institution"
+
+    >
 
     <div class="tablewrap">
 
@@ -704,13 +726,17 @@ footer {
 
   </div>
 
+  <!-- PAYMENT INFORMATION -->
+
   <div class="card">
 
-    <h2>Payments</h2>
+    <h2>Payment Records</h2>
 
     <p class="muted">
 
-      Paystack integration is not yet enabled. Payment records must only be created after server-side transaction verification.
+      Paystack integration has not yet been activated.
+
+      Payment records must only be created after server-side payment verification.
 
     </p>
 
@@ -736,13 +762,19 @@ footer {
 
 'use strict';
 
-const SUPABASE_URL = 'https://trguwbxlrjbsjfkhsggf.supabase.co';
+// SUPABASE CONFIGURATION
+
+const SUPABASE_URL =
+
+'https://trguwbxlrjbsjfkhsggf.supabase.co';
 
 const SUPABASE_PUBLISHABLE_KEY =
 
 'sb_publishable_xtGIiyp7z-rbZCrd5ObX8g_BUSCbFYM';
 
-const ADMIN_EMAIL = 'aderounmuayomide6@gmail.com';
+const ADMIN_EMAIL =
+
+'aderounmuayomide6@gmail.com';
 
 const db = window.supabase.createClient(
 
@@ -756,7 +788,9 @@ const $ = id => document.getElementById(id);
 
 let candidateRows = [];
 
-function escapeHTML(value) {
+// HELPERS
+
+function escapeHTML(value){
 
   return String(value ?? '').replace(/[&<>"']/g, c => ({
 
@@ -774,7 +808,7 @@ function escapeHTML(value) {
 
 }
 
-function showMessage(id, text, type='error') {
+function showMessage(id,text,type='error'){
 
   $(id).innerHTML =
 
@@ -782,19 +816,43 @@ function showMessage(id, text, type='error') {
 
 }
 
-function clearMessage(id) {
+function clearMessage(id){
 
   $(id).innerHTML = '';
 
 }
 
-function switchTab(which) {
+function friendlyError(error){
+
+  const msg = error?.message || String(error);
+
+  if(/invalid login credentials/i.test(msg))
+
+    return 'Email or password is incorrect.';
+
+  if(/user already registered/i.test(msg))
+
+    return 'This email already has an account. Please sign in.';
+
+  if(/email not confirmed/i.test(msg))
+
+    return 'Please confirm your email using the link sent to your inbox.';
+
+  if(/duplicate key/i.test(msg))
+
+    return 'This matriculation number already exists.';
+
+  return msg;
+
+}
+
+function switchTab(which){
 
   const signup = which === 'signup';
 
-  $('signupForm').classList.toggle('hidden', !signup);
+  $('signupForm').classList.toggle('hidden',!signup);
 
-  $('loginForm').classList.toggle('hidden', signup);
+  $('loginForm').classList.toggle('hidden',signup);
 
   $('signupTab').className = signup ? '' : 'secondary';
 
@@ -804,29 +862,9 @@ function switchTab(which) {
 
 }
 
-function friendlyError(error) {
+function hidePanels(){
 
-  let message = error?.message || String(error);
-
-  if (/invalid login credentials/i.test(message))
-
-    return 'Email or password is incorrect.';
-
-  if (/user already registered/i.test(message))
-
-    return 'This email already has an account. Please sign in.';
-
-  if (/email not confirmed/i.test(message))
-
-    return 'Please confirm your email using the link sent to your inbox.';
-
-  return message;
-
-}
-
-function hidePanels() {
-
-  ['authPanel','candidatePanel','adminPanel'].forEach(id => {
+  ['authPanel','candidatePanel','adminPanel'].forEach(id=>{
 
     $(id).classList.add('hidden');
 
@@ -834,33 +872,35 @@ function hidePanels() {
 
 }
 
-async function routeUser(user) {
+// ACCOUNT ROUTING
+
+async function routeUser(user){
 
   hidePanels();
 
-  if (!user) {
+  if(!user){
 
     $('authPanel').classList.remove('hidden');
 
-    $('headerStatus').textContent = 'Secure candidate access';
+    $('headerStatus').textContent = 'Secure access';
 
     return;
 
   }
 
-  try {
+  try{
 
-    const {data: profile, error} = await db
+    const {data:profile,error} = await db
 
       .from('admin_profiles')
 
       .select('role')
 
-      .eq('user_id', user.id)
+      .eq('user_id',user.id)
 
       .maybeSingle();
 
-    if (error) throw error;
+    if(error) throw error;
 
     const isAdmin =
 
@@ -868,27 +908,27 @@ async function routeUser(user) {
 
       ['admin','super_admin'].includes(profile?.role);
 
-    if (isAdmin) {
+    if(isAdmin){
 
       $('adminPanel').classList.remove('hidden');
 
-      $('adminUser').textContent = 'Signed in as ' + user.email;
+      $('adminUser').textContent = 'Signed in as '+user.email;
 
-      $('headerStatus').textContent = 'Administrator session';
+      $('headerStatus').textContent = 'Administrator';
 
       await loadCandidates();
 
-    } else {
+    }else{
 
       $('candidatePanel').classList.remove('hidden');
 
-      $('candidateUser').textContent = 'Signed in as ' + user.email;
+      $('candidateUser').textContent = 'Signed in as '+user.email;
 
-      $('headerStatus').textContent = 'Candidate session';
+      $('headerStatus').textContent = 'Candidate Portal';
 
     }
 
-  } catch (error) {
+  }catch(error){
 
     $('authPanel').classList.remove('hidden');
 
@@ -898,7 +938,7 @@ async function routeUser(user) {
 
       'authMessage',
 
-      'Could not check account permissions: ' + friendlyError(error)
+      'Could not check account permissions: '+friendlyError(error)
 
     );
 
@@ -906,15 +946,15 @@ async function routeUser(user) {
 
 }
 
-// SWITCH AUTHENTICATION TABS
+// AUTHENTICATION TABS
 
-$('signupTab').onclick = () => switchTab('signup');
+$('signupTab').onclick = ()=>switchTab('signup');
 
-$('loginTab').onclick = () => switchTab('login');
+$('loginTab').onclick = ()=>switchTab('login');
 
-// REGISTER ACCOUNT
+// CREATE ACCOUNT
 
-$('signupForm').addEventListener('submit', async e => {
+$('signupForm').addEventListener('submit',async e=>{
 
   e.preventDefault();
 
@@ -922,57 +962,65 @@ $('signupForm').addEventListener('submit', async e => {
 
   btn.disabled = true;
 
-  btn.textContent = 'Creating account…';
+  btn.textContent = 'Creating account...';
 
   clearMessage('authMessage');
 
-  try {
+  try{
 
-    const email = $('signupEmail').value.trim().toLowerCase();
+    const email =
 
-    const password = $('signupPassword').value;
+      $('signupEmail').value.trim().toLowerCase();
 
-    const fullName = $('signupName').value.trim();
+    const password =
 
-    if (password.length < 6)
+      $('signupPassword').value;
+
+    const fullName =
+
+      $('signupName').value.trim();
+
+    if(password.length < 6){
 
       throw new Error('Password must contain at least 6 characters.');
 
-    const {data, error} = await db.auth.signUp({
+    }
+
+    const {data,error} = await db.auth.signUp({
 
       email,
 
       password,
 
-      options: {
+      options:{
 
-        data: {
+        data:{
 
-          full_name: fullName
+          full_name:fullName
 
         },
 
-        emailRedirectTo: location.origin
+        emailRedirectTo:location.origin
 
       }
 
     });
 
-    if (error) throw error;
+    if(error) throw error;
 
     e.target.reset();
 
-    if (data.session) {
+    if(data.session){
 
       await routeUser(data.user);
 
-    } else {
+    }else{
 
       showMessage(
 
         'authMessage',
 
-        'Account created. Check your email to confirm your address, then sign in.',
+        'Account created successfully. Check your email to confirm your address before signing in.',
 
         'good'
 
@@ -980,11 +1028,11 @@ $('signupForm').addEventListener('submit', async e => {
 
     }
 
-  } catch (error) {
+  }catch(error){
 
-    showMessage('authMessage', friendlyError(error));
+    showMessage('authMessage',friendlyError(error));
 
-  } finally {
+  }finally{
 
     btn.disabled = false;
 
@@ -996,7 +1044,7 @@ $('signupForm').addEventListener('submit', async e => {
 
 // SIGN IN
 
-$('loginForm').addEventListener('submit', async e => {
+$('loginForm').addEventListener('submit',async e=>{
 
   e.preventDefault();
 
@@ -1004,31 +1052,31 @@ $('loginForm').addEventListener('submit', async e => {
 
   btn.disabled = true;
 
-  btn.textContent = 'Signing in…';
+  btn.textContent = 'Signing in...';
 
   clearMessage('authMessage');
 
-  try {
+  try{
 
-    const {data, error} = await db.auth.signInWithPassword({
+    const {data,error} = await db.auth.signInWithPassword({
 
-      email: $('loginEmail').value.trim().toLowerCase(),
+      email:$('loginEmail').value.trim().toLowerCase(),
 
-      password: $('loginPassword').value
+      password:$('loginPassword').value
 
     });
 
-    if (error) throw error;
+    if(error) throw error;
 
     $('loginPassword').value = '';
 
     await routeUser(data.user);
 
-  } catch (error) {
+  }catch(error){
 
-    showMessage('authMessage', friendlyError(error));
+    showMessage('authMessage',friendlyError(error));
 
-  } finally {
+  }finally{
 
     btn.disabled = false;
 
@@ -1038,33 +1086,41 @@ $('loginForm').addEventListener('submit', async e => {
 
 });
 
-// PASSWORD RESET
+// FORGOT PASSWORD
 
-$('resetBtn').onclick = async () => {
+$('resetBtn').onclick = async()=>{
 
-  const email = $('loginEmail').value.trim().toLowerCase();
+  const email =
 
-  if (!email) {
+    $('loginEmail').value.trim().toLowerCase();
 
-    showMessage('authMessage', 'Enter your email address first.');
+  if(!email){
+
+    showMessage(
+
+      'authMessage',
+
+      'Enter your email address first.'
+
+    );
 
     return;
 
   }
 
-  try {
+  try{
 
-    const {error} = await db.auth.resetPasswordForEmail(email, {
+    const {error} = await db.auth.resetPasswordForEmail(email,{
 
-      options: {
+      options:{
 
-        redirectTo: location.origin
+        redirectTo:location.origin
 
       }
 
     });
 
-    if (error) throw error;
+    if(error) throw error;
 
     showMessage(
 
@@ -1076,9 +1132,9 @@ $('resetBtn').onclick = async () => {
 
     );
 
-  } catch (error) {
+  }catch(error){
 
-    showMessage('authMessage', friendlyError(error));
+    showMessage('authMessage',friendlyError(error));
 
   }
 
@@ -1086,13 +1142,15 @@ $('resetBtn').onclick = async () => {
 
 // LOGOUT
 
-async function logout() {
+async function logout(){
 
   await db.auth.signOut();
 
   $('candidateRecord').classList.add('hidden');
 
   clearMessage('verifyMessage');
+
+  clearMessage('addMessage');
 
   switchTab('login');
 
@@ -1106,7 +1164,7 @@ $('adminLogout').onclick = logout;
 
 // CANDIDATE VERIFICATION
 
-$('verifyForm').addEventListener('submit', async e => {
+$('verifyForm').addEventListener('submit',async e=>{
 
   e.preventDefault();
 
@@ -1114,35 +1172,43 @@ $('verifyForm').addEventListener('submit', async e => {
 
   btn.disabled = true;
 
-  btn.textContent = 'Checking…';
+  btn.textContent = 'Checking...';
 
   clearMessage('verifyMessage');
 
   $('candidateRecord').classList.add('hidden');
 
-  try {
+  try{
 
     const matric = $('matric').value.trim();
 
-    const {data, error} = await db.rpc(
+    const {data,error} = await db.rpc(
 
       'verify_candidate',
 
       {
 
-        p_matriculation_number: matric
+        p_matriculation_number:matric
 
       }
 
     );
 
-    if (error) throw error;
+    if(error) throw error;
 
-    const record = Array.isArray(data) ? data[0] : data;
+    const record =
 
-    if (!record)
+      Array.isArray(data) ? data[0] : data;
 
-      throw new Error('No candidate record was found.');
+    if(!record){
+
+      throw new Error(
+
+        'No candidate record found. Check your matriculation number.'
+
+      );
+
+    }
 
     $('candidateRecord').innerHTML = `
 
@@ -1184,11 +1250,17 @@ $('verifyForm').addEventListener('submit', async e => {
 
     );
 
-  } catch (error) {
+  }catch(error){
 
-    showMessage('verifyMessage', friendlyError(error));
+    showMessage(
 
-  } finally {
+      'verifyMessage',
+
+      friendlyError(error)
+
+    );
+
+  }finally{
 
     btn.disabled = false;
 
@@ -1198,15 +1270,15 @@ $('verifyForm').addEventListener('submit', async e => {
 
 });
 
-// LOAD ADMIN CANDIDATES
+// LOAD CANDIDATES
 
-async function loadCandidates() {
+async function loadCandidates(){
 
   $('rows').innerHTML =
 
-    '<tr><td colspan="7">Loading...</td></tr>';
+    '<tr><td colspan="7">Loading records...</td></tr>';
 
-  const {data, error} = await db
+  const {data,error} = await db
 
     .from('candidates')
 
@@ -1228,11 +1300,11 @@ async function loadCandidates() {
 
     `)
 
-    .order('created_at', {ascending:false})
+    .order('created_at',{ascending:false})
 
     .limit(1000);
 
-  if (error) throw error;
+  if(error) throw error;
 
   candidateRows = data || [];
 
@@ -1242,21 +1314,23 @@ async function loadCandidates() {
 
   $('approved').textContent =
 
-    candidateRows.filter(r => r.indexing_status === 'approved').length;
+    candidateRows.filter(r=>r.indexing_status==='approved').length;
 
   $('pending').textContent =
 
-    candidateRows.filter(r => r.indexing_status === 'pending').length;
+    candidateRows.filter(r=>r.indexing_status==='pending').length;
 
 }
 
-// DISPLAY RECORDS
+// DISPLAY CANDIDATES
 
-function renderRows() {
+function renderRows(){
 
-  const query = $('search').value.toLowerCase().trim();
+  const query =
 
-  const list = candidateRows.filter(r =>
+    $('search').value.toLowerCase().trim();
+
+  const list = candidateRows.filter(r=>
 
     [
 
@@ -1272,7 +1346,7 @@ function renderRows() {
 
   $('rows').innerHTML = list.length
 
-    ? list.map(r => `
+    ? list.map(r=>`
 
       <tr>
 
@@ -1292,7 +1366,7 @@ function renderRows() {
 
             <option value="pending"
 
-              ${r.indexing_status === 'pending' ? 'selected' : ''}>
+              ${r.indexing_status==='pending'?'selected':''}>
 
               Pending
 
@@ -1300,7 +1374,7 @@ function renderRows() {
 
             <option value="approved"
 
-              ${r.indexing_status === 'approved' ? 'selected' : ''}>
+              ${r.indexing_status==='approved'?'selected':''}>
 
               Approved
 
@@ -1308,7 +1382,7 @@ function renderRows() {
 
             <option value="rejected"
 
-              ${r.indexing_status === 'rejected' ? 'selected' : ''}>
+              ${r.indexing_status==='rejected'?'selected':''}>
 
               Rejected
 
@@ -1320,7 +1394,11 @@ function renderRows() {
 
         <td>
 
-          <button class="danger" data-delete="${escapeHTML(r.id)}">
+          <button
+
+            class="danger"
+
+            data-delete="${escapeHTML(r.id)}">
 
             Delete
 
@@ -1332,25 +1410,35 @@ function renderRows() {
 
     `).join('')
 
-    : '<tr><td colspan="7">No records found.</td></tr>';
+    : '<tr><td colspan="7">No candidate records found.</td></tr>';
 
 }
 
-// ADD CANDIDATE
+// ADD CANDIDATE - FIXED
 
-$('addForm').addEventListener('submit', async e => {
+$('addForm').addEventListener('submit',async e=>{
 
   e.preventDefault();
+
+  // IMPORTANT: Save the form before awaiting Supabase.
+
+  // This fixes the currentTarget.reset error.
+
+  const form = e.currentTarget;
 
   const btn = $('addBtn');
 
   btn.disabled = true;
 
-  try {
+  btn.textContent = 'Adding...';
+
+  clearMessage('addMessage');
+
+  try{
 
     const values = Object.fromEntries(
 
-      new FormData(e.currentTarget)
+      new FormData(form)
 
     );
 
@@ -1362,47 +1450,59 @@ $('addForm').addEventListener('submit', async e => {
 
         ...values,
 
-        indexing_status: 'pending'
+        indexing_status:'pending'
 
       });
 
-    if (error) throw error;
+    if(error) throw error;
 
-    e.currentTarget.reset();
+    // Reset the saved form reference after successful insertion.
+
+    form.reset();
 
     showMessage(
 
       'addMessage',
 
-      'Candidate added successfully.',
+      'Candidate added successfully!',
 
       'good'
 
     );
 
+    // Refresh the candidate table.
+
     await loadCandidates();
 
-  } catch (error) {
+  }catch(error){
 
-    showMessage('addMessage', friendlyError(error));
+    showMessage(
 
-  } finally {
+      'addMessage',
+
+      friendlyError(error)
+
+    );
+
+  }finally{
 
     btn.disabled = false;
+
+    btn.textContent = 'Add Candidate';
 
   }
 
 });
 
-// UPDATE INDEXING STATUS
+// UPDATE CANDIDATE STATUS
 
-$('rows').addEventListener('change', async e => {
+$('rows').addEventListener('change',async e=>{
 
   const id = e.target.dataset.status;
 
-  if (!id) return;
+  if(!id) return;
 
-  try {
+  try{
 
     const {error} = await db
 
@@ -1410,19 +1510,21 @@ $('rows').addEventListener('change', async e => {
 
       .update({
 
-        indexing_status: e.target.value
+        indexing_status:e.target.value
 
       })
 
-      .eq('id', id);
+      .eq('id',id);
 
-    if (error) throw error;
+    if(error) throw error;
 
     await loadCandidates();
 
-  } catch (error) {
+  }catch(error){
 
     alert(friendlyError(error));
+
+    await loadCandidates().catch(console.error);
 
   }
 
@@ -1430,15 +1532,17 @@ $('rows').addEventListener('change', async e => {
 
 // DELETE CANDIDATE
 
-$('rows').addEventListener('click', async e => {
+$('rows').addEventListener('click',async e=>{
 
   const id = e.target.dataset.delete;
 
-  if (!id) return;
+  if(!id) return;
 
-  if (!confirm('Delete this candidate record?')) return;
+  if(!confirm('Are you sure you want to delete this candidate?'))
 
-  try {
+    return;
+
+  try{
 
     const {error} = await db
 
@@ -1446,13 +1550,23 @@ $('rows').addEventListener('click', async e => {
 
       .delete()
 
-      .eq('id', id);
+      .eq('id',id);
 
-    if (error) throw error;
+    if(error) throw error;
+
+    showMessage(
+
+      'addMessage',
+
+      'Candidate deleted successfully.',
+
+      'good'
+
+    );
 
     await loadCandidates();
 
-  } catch (error) {
+  }catch(error){
 
     alert(friendlyError(error));
 
@@ -1460,25 +1574,37 @@ $('rows').addEventListener('click', async e => {
 
 });
 
-// SEARCH
+// SEARCH CANDIDATES
 
-$('search').addEventListener('input', renderRows);
+$('search').addEventListener('input',renderRows);
 
-// REFRESH
+// REFRESH RECORDS
 
-$('refresh').onclick = () => {
+$('refresh').onclick = async()=>{
 
-  loadCandidates().catch(error =>
+  const btn = $('refresh');
 
-    showMessage('addMessage', friendlyError(error))
+  btn.disabled = true;
 
-  );
+  try{
+
+    await loadCandidates();
+
+  }catch(error){
+
+    showMessage('addMessage',friendlyError(error));
+
+  }finally{
+
+    btn.disabled = false;
+
+  }
 
 };
 
 // EXPORT CSV
 
-$('export').onclick = () => {
+$('export').onclick = ()=>{
 
   const data = [
 
@@ -1498,7 +1624,7 @@ $('export').onclick = () => {
 
     ],
 
-    ...candidateRows.map(r => [
+    ...candidateRows.map(r=>[
 
       r.full_name,
 
@@ -1516,47 +1642,61 @@ $('export').onclick = () => {
 
   ];
 
-  const csv = data.map(row =>
+  const csv = data.map(row=>
 
-    row.map(value =>
+    row.map(value=>
 
-      '"' + String(value ?? '').replace(/"/g, '""') + '"'
+      '"'+String(value??'').replace(/"/g,'""')+'"'
 
     ).join(',')
 
   ).join('\n');
 
-  const link = document.createElement('a');
+  const blob = new Blob(
 
-  const url = URL.createObjectURL(
+    [csv],
 
-    new Blob([csv], {type:'text/csv'})
+    {type:'text/csv;charset=utf-8;'}
 
   );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
 
   link.href = url;
 
   link.download = 'indexing-candidates.csv';
 
+  document.body.appendChild(link);
+
   link.click();
+
+  link.remove();
 
   URL.revokeObjectURL(url);
 
 };
 
-// RESTORE SESSION
+// RESTORE EXISTING SESSION
 
-db.auth.onAuthStateChange((_event, session) => {
+db.auth.onAuthStateChange((_event,session)=>{
 
   routeUser(session?.user || null);
 
 });
 
-db.auth.getSession().then(({data, error}) => {
+db.auth.getSession().then(({data,error})=>{
 
-  if (error) {
+  if(error){
 
-    showMessage('authMessage', friendlyError(error));
+    showMessage(
+
+      'authMessage',
+
+      friendlyError(error)
+
+    );
 
   }
 
